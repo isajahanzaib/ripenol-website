@@ -1,0 +1,519 @@
+<!-- Crafted by Pixelistan -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ripenol™ Concentrate — The Purest Fuel for Precision Ripening</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=DM+Sans:wght@200;300;400&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="ld-logo">Ripenol<sup>™</sup></div>
+    <div class="ld-bar">
+      <div class="ld-fill" id="ld-fill"></div>
+    </div>
+    <div class="ld-t" id="ld-t">Loading</div>
+    <a class="ld-credit" href="#" target="_blank" rel="noopener noreferrer">built by Pixelistan</a>
+  </div>
+
+  <!-- CURSOR -->
+  <div id="cur"></div>
+  <div id="cur2"></div>
+  <div id="prog"></div>
+
+  <!-- THREE.JS CANVAS -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- SCROLL DRIVER -->
+  <div id="scroll-driver">
+    <div id="sp-hero" class="scene-spacer"></div>
+    <div id="sp-purity" class="scene-spacer"></div>
+    <div id="sp-yield" class="scene-spacer"></div>
+    <div id="sp-supply" class="scene-spacer"></div>
+    <div id="sp-showcase" class="scene-spacer"></div>
+    <div id="sp-cta" class="scene-spacer" style="height:160vh;"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="logo">Ripenol<sup>™</sup></div>
+    <div class="nav-links">
+      <a class="nav-link" data-scroll="0">Home</a>
+      <a class="nav-link" data-scroll="0.54">Purity</a>
+      <a class="nav-link" data-scroll="0.62">Yield</a>
+      <a class="nav-link" data-scroll="0.74">Supply</a>
+      <a class="nav-link" data-scroll="0.82">Product</a>
+      <a class="nav-link" data-scroll="1">Contact</a>
+    </div>
+    <button class="nav-cta" data-scroll="1">Secure Your Supply</button>
+
+    <!-- Hamburger button for mobile -->
+    <div class="menu-btn" id="menu-btn">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div id="mobile-nav-overlay"></div>
+  <div id="mobile-nav-drawer">
+    <div id="drawer-close">&times;</div>
+    <div class="drawer-links">
+      <a class="drawer-link" data-scroll="0">Home</a>
+      <a class="drawer-link" data-scroll="0.54">Purity</a>
+      <a class="drawer-link" data-scroll="0.62">Yield</a>
+      <a class="drawer-link" data-scroll="0.74">Supply</a>
+      <a class="drawer-link" data-scroll="0.82">Product</a>
+      <a class="drawer-link" data-scroll="1">Contact</a>
+    </div>
+    <!-- TRADEMARK -->
+    <a class="drawer-credit" href="#" target="_blank" rel="noopener noreferrer"> built by Pixelistan</a>
+  </div>
+
+  <!-- UI PANELS -->
+  <div id="ui">
+
+    <!-- HERO scroll hint -->
+    <section class="panel" id="p-hero">
+      <div class="hero-scroll">
+        <div class="sh-line"></div>
+        Scroll to begin
+        <button class="skip-btn" data-scroll="0.54">Skip Animation</button>
+      </div>
+
+      <!-- Big Idle Popup -->
+      <div id="idle-popup">
+        <div class="idle-arrow">↓</div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- LIFT STATS — appear as bottle rises -->
+    <section class="panel" id="p-lift-stats">
+      <div class="lstat" id="ls0">
+        <div class="ls-val">90<sup>%</sup></div>
+        <div class="ls-lbl">Active Ethanol Content</div>
+      </div>
+      <div class="ls-div"></div>
+      <div class="lstat" id="ls1">
+        <div class="ls-val">0</div>
+        <div class="ls-lbl">Harmful Byproducts</div>
+      </div>
+      <div class="ls-div"></div>
+      <div class="lstat" id="ls2">
+        <div class="ls-val" style="font-size:clamp(28px,3.5vw,44px);line-height:1.1;">Made in<br>Oman</div>
+        <div class="ls-lbl">Global Supply</div>
+      </div>
+    </section>
+
+    <!-- PURITY -->
+    <section class="panel" id="p-purity">
+      <div class="panel-left">
+        <div class="ptag">01 — Purity & Safety</div>
+        <h2 class="ph">Uncompromising<br><i>Purity.</i><br>Unwavering Safety.</h2>
+        <p class="pb">Not all ripening concentrates are created equal. Ripenol™ is meticulously formulated for
+          precise,
+          clean conversion, safeguarding both your produce and your operations.</p>
+        <div class="pts">
+          <div class="pt">
+            <div class="ptn">01</div>
+            <div>
+              <div class="pth">Active Ingredient: Ethanol (90.00%)</div>
+              <p class="ptp">A specially formulated denatured ethanol designed for optimal conversion into ethylene
+                gas.
+              </p>
+            </div>
+          </div>
+          <div class="pt">
+            <div class="ptn">02</div>
+            <div>
+              <div class="pth">Residue-Free Conversion</div>
+              <p class="ptp">When used with the Safe-Ripe™ ripening generator, Ripenol™ ensures a clean conversion
+                with
+                <strong>NO harmful residues</strong> or undesirable byproducts left on your fruit or in the ripening
+                chamber.
+              </p>
+            </div>
+          </div>
+          <div class="pt">
+            <div class="ptn">03</div>
+            <div>
+              <div class="pth">Global Safety Standards</div>
+              <p class="ptp">Manufactured and tested to meet stringent international quality and safety benchmarks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-right">
+        <div class="compare-wrap">
+          <div class="cc good">
+            <div class="cc-t">
+              <div class="dg"></div>Ripenol™
+            </div>
+            <div class="cc-h">Pure Conversion</div>
+            <p class="cc-p">Specially formulated ethanol converts cleanly into ethylene gas — no harmful residues, no
+              chamber contamination, no byproducts.</p>
+            <div class="cc-b ok">✓ Clean & Safe</div>
+          </div>
+          <div class="cc bad">
+            <div class="cc-t">
+              <div class="dr"></div>Unauthorized Liquids
+            </div>
+            <div class="cc-h">Harmful Byproducts</div>
+            <p class="cc-p">May damage the generator and produce harmful byproducts which affect the produce and
+              compromise operations.</p>
+            <div class="cc-b fail">✗ Risk to Produce</div>
+          </div>
+          <div class="warn">
+            <div class="warn-t">⚠ Warning</div>Not for human consumption. Keep out of reach of children. Use of any
+            other liquid <strong>may damage the generator</strong> and <strong>may produce harmful
+              by-products</strong>
+            which affect the produce.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YIELD -->
+    <section class="panel" id="p-yield">
+      <div class="panel-left">
+        <div class="ptag">02 — Proven Performance</div>
+        <h2 class="ph">Proven Performance &<br><i>Economic Advantages.</i></h2>
+        <p class="pb">Maximize your return on investment. Engineered for efficiency — every batch of fruit ripens
+          perfectly, optimizing consistency and reducing waste.</p>
+        <div class="stat-2x2">
+          <div class="sg">
+            <div class="sgv">0.314<sup> m³</sup></div>
+            <div class="sgl">Pure Ethylene / Litre</div>
+          </div>
+          <div class="sg">
+            <div class="sgv">2,093<sup> m³</sup></div>
+            <div class="sgl">Room @ 150ppm</div>
+          </div>
+          <div class="sg">
+            <div class="sgv">11.09<sup> ft³</sup></div>
+            <div class="sgl">Equivalent Volume</div>
+          </div>
+          <div class="sg">
+            <div class="sgv" style="color:var(--gb);">↓</div>
+            <div class="sgl">Cost Per Cycle</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-right">
+        <div class="bar-chart">
+          <h3 class="ch-h">Maximized Ethylene Output</h3>
+          <p class="ch-s">One liter of Ripenol™ used with Safe-Ripe™ ripening generator converts into approximately
+            0.314 m³ (11.09 ft³) of pure ethylene gas — sufficient to ripen several loads of fruit.
+          <div class="formula">0.314 m³ × 1,000,000 ÷ 150 ppm = 2,093 m³ (room)</div>
+          </p>
+          <div class="brow">
+            <div class="bl">Generic</div>
+            <div class="bt">
+              <div class="bf gen" id="bar-gen"></div>
+            </div>
+            <div class="bv">Low</div>
+          </div>
+          <div class="brow">
+            <div class="bl">Ripenol™</div>
+            <div class="bt">
+              <div class="bf rip" id="bar-rip"></div>
+            </div>
+            <div class="bv">0.314m³</div>
+          </div>
+        </div>
+        <div class="fruits">
+          <div class="ft">Versatile Fruit Application</div>
+          <div class="fpills">
+            <div class="fp"><span>🍌</span><span>Bananas</span></div>
+            <div class="fp"><span>🥭</span><span>Mango</span></div>
+            <div class="fp"><span>🥑</span><span>Avocados</span></div>
+            <div class="fp"><span>🍊</span><span>Citrus Fruit</span></div>
+            <div class="fp"><span>🍈</span><span>Melons</span></div>
+            <div class="fp"><span>🧡</span><span>Papayas</span></div>
+            <div class="fp"><span>🍐</span><span>Pears</span></div>
+            <div class="fp"><span>🍅</span><span>Tomatoes</span></div>
+            <div class="fp"><span>🌿</span><span>Tobacco</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPLY -->
+    <section class="panel" id="p-supply">
+      <div class="supply-head">
+        <div class="ptag" style="justify-content:center;">03 — Global Distribution</div>
+        <h2 class="ph" style="font-size:clamp(30px,3.5vw,48px);text-align:center;">Seamless Global
+          Supply.<br><i>Integrated Excellence.</i></h2>
+      </div>
+      <div class="scards">
+        <div class="sc"><span class="sci">🌐</span>
+          <h3 class="sch">Secure Your Supply</h3>
+          <p class="scp">Available for purchase directly through Al Awalawya Global Trading LLC or via our expanding
+            worldwide distributor network.</p>
+        </div>
+        <div class="sc overlap"><span class="sci">📦</span>
+          <h3 class="sch">Efficient Logistics</h3>
+          <p class="scp">Non-pressurized liquid concentrate simplifies international shipping and storage
+            requirements.
+          </p>
+        </div>
+        <div class="sc"><span class="sci">♻️</span>
+          <h3 class="sch">Responsible Disposal</h3>
+          <p class="scp">Triple rinse containers before recycling/disposal according to local regulations. Refer to
+            MSDS
+            for complete handling instructions.</p>
+        </div>
+      </div>
+      <div class="contact-box">
+        <div class="cb-grid">
+          <div>
+            <span class="cb-tag">Secure your export supply today</span>
+            <h3 class="cb-h">Contact us for bulk export pricing<br><i>and partnership opportunities.</i></h3>
+            <div class="cb-d">
+              <div class="cbd">AL AWALAWYA GLOBAL TRADING LLC — Made in Oman</div>
+              <div class="cbd">Plot 187, Industrial Zone, Barka Sanaya Phase 2, Al Batinah South</div>
+              <div class="cbd">+968 9668 7703 | helpdesk@ripenol.com | www.ripenol.com</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div
+              style="font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color: rgba(212, 237, 208, 0.65);">
+              Made in Oman</div>
+            <div
+              style="width:68px;height:68px;border:1px solid rgba(90,155,88,.2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:9.5px;text-align:center;color:rgba(240,235,224,.3);line-height:1.5;">
+              OMAN<br>CERTIFIED</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section class="panel" id="p-showcase">
+      <div class="sh-specs">
+        <!-- Left Side Stats -->
+        <div class="sh-specs-col text-right">
+          <div class="spc">
+            <div class="spv">90<sup>%</sup></div>
+            <div class="spl">Ethanol Active</div>
+          </div>
+          <div class="spc">
+            <div class="spv">10<sup>%</sup></div>
+            <div class="spl">Other Ingredients</div>
+          </div>
+        </div>
+
+        <!-- Right Side Stats -->
+        <div class="sh-specs-col text-left">
+          <div class="spc">
+            <div class="spv">100<sup>%</sup></div>
+            <div class="spl">Total (1000ml)</div>
+          </div>
+          <div class="spc">
+            <div class="spv">0</div>
+            <div class="spl">Harmful Byproducts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / CONTACT -->
+    <section class="panel interactive" id="p-cta">
+
+      <!-- LEFT COLUMN -->
+      <div class="ctc-left">
+        <div class="ptag">04 — Get In Touch</div>
+        <h2 class="cta-h">Reach Us.<br><i>Grow Together.</i></h2>
+        <p class="cta-b">Interested in bulk export pricing, distributor partnerships, or product information? Our team
+          is ready to support your operations.</p>
+
+        <div class="ctc-dets">
+          <div class="ctc-row">
+            <div class="ptn">01</div>
+            <div>
+              <div class="pth">Phone</div>
+              <div class="cbd">+968 9668 7703</div>
+              <button class="ctc-copy-btn" id="ctc-copy-btn" onclick="ctcCopyPhone()">
+                <span id="ctc-copy-label">Copy Number</span>
+              </button>
+            </div>
+          </div>
+          <div class="ctc-row">
+            <div class="ptn">02</div>
+            <div>
+              <div class="pth">Address</div>
+              <div class="cbd">Plot 187, Industrial Zone</div>
+              <div class="cbd">Barka Sanaya Phase 2, Al Batinah South, Oman</div>
+            </div>
+          </div>
+          <div class="ctc-row">
+            <div class="ptn">03</div>
+            <div>
+              <div class="pth">Company</div>
+              <div class="cbd">Al Awalawya Global Trading LLC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="ctc-right">
+
+        <!-- Map -->
+        <div class="ctc-map">
+          <iframe src="https://maps.google.com/maps?q=23.6878,57.8653&z=10&output=embed" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="ctc-map-vign"></div>
+          <a class="ctc-map-tap" href="https://maps.google.com/?q=23.6878,57.8653" target="_blank" rel="noopener"
+            aria-label="Open in Google Maps"></a>
+          <div class="ctc-map-bar">
+            <span class="cbd" style="font-size:7px;">23°41′N 57°52′E — Barka, Oman</span>
+            <a class="ctc-map-link" href="https://maps.google.com/?q=23.6878,57.8653" target="_blank" rel="noopener">↗
+              Open in Maps</a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="ctc-form-wrap">
+          <div class="cb-tag" style="margin-bottom:18px;">Send an Enquiry</div>
+          <div class="ctc-frow">
+            <div class="ctc-ff">
+              <label class="ctc-flbl">Full Name</label>
+              <input class="ctc-inp" type="text" name="name" placeholder="Your name" required />
+            </div>
+            <div class="ctc-ff">
+              <label class="ctc-flbl">Company</label>
+              <input class="ctc-inp" type="text" name="company" placeholder="Organisation" />
+            </div>
+          </div>
+          <div class="ctc-frow">
+            <div class="ctc-ff">
+              <label class="ctc-flbl">Email Address</label>
+              <input class="ctc-inp" type="email" name="email" placeholder="you@company.com" required />
+            </div>
+            <div class="ctc-ff">
+              <label class="ctc-flbl">Country</label>
+              <input class="ctc-inp" type="text" name="country" placeholder="Origin country" />
+            </div>
+          </div>
+          <div class="ctc-frow">
+            <div class="ctc-ff ctc-full">
+              <label class="ctc-flbl">Message</label>
+              <textarea class="ctc-inp ctc-ta" name="message"
+                placeholder="Bulk pricing enquiry, distributor partnership, product information…" required></textarea>
+            </div>
+          </div>
+          <div class="ctc-ffoot" id="ctc-ffoot">
+            <span class="ctc-fnote">Responses within 1–2 business days</span>
+            <button type="button" class="ctc-submit-btn" onclick="ctcSubmit()">
+              <span class="ctc-submit-text">Send Enquiry</span>
+              <span class="ctc-submit-arrow">→</span>
+              <span class="ctc-submit-fill"></span>
+            </button>
+          </div>
+          <div class="ctc-success" id="ctc-success" style="display:none;">
+            <div class="ctc-success-icon">✓</div>
+            <div class="ctc-success-h">Enquiry Sent</div>
+            <div class="ctc-success-p">We'll be in touch within 1–2 business days.</div>
+          </div>
+        </div>
+
+        <!-- Address strip -->
+        <div class="ctc-strip">
+          <div>
+            <div class="pth">Al Awalawya Global Trading LLC</div>
+            <div class="cbd" style="margin-top:4px;">Made in Oman · www.ripenol.com</div>
+          </div>
+          <div class="ctc-oman-box">OMAN<br>CERTIFIED</div>
+        </div>
+
+      </div><!-- /ctc-right -->
+
+      <!-- EXPORT STRIP — full width, spans both columns -->
+      <div class="ctc-export-strip">
+
+        <!-- Left: heading + button -->
+        <div class="ctc-export-left">
+          <div class="ctc-export-eyebrow">Resources</div>
+          <div class="ctc-export-heading"><i>Download Resources.</i></div>
+          <p class="ctc-export-sub">Download the full product brochure for your operations team.</p>
+          <div class="ctc-btns">
+            <button class="bp">Download Brochure <span>→</span></button>
+          </div>
+        </div>
+
+        <!-- Centre divider (desktop only — hidden mobile) -->
+        <div class="ctc-export-divider"></div>
+
+        <!-- Right: trust grid + warning -->
+        <div class="ctc-export-right">
+          <div class="ctc-trust-grid">
+            <div class="ti">
+              <div class="tii">✓</div>
+              <div class="tit">Made in Oman</div>
+            </div>
+            <div class="ti">
+              <div class="tii">✓</div>
+              <div class="tit">Zero Harmful Byproducts</div>
+            </div>
+            <div class="ti">
+              <div class="tii">✓</div>
+              <div class="tit">Global Safety Standards</div>
+            </div>
+            <div class="ti">
+              <div class="tii">✓</div>
+              <div class="tit">Worldwide Distribution</div>
+            </div>
+            <div class="ti">
+              <div class="tii">✓</div>
+              <div class="tit">Safe-Ripe™ Compatible</div>
+            </div>
+            <div class="ti">
+              <div class="tii">✓</div>
+              <div class="tit">Residue-Free Conversion</div>
+            </div>
+          </div>
+          <div class="warn2">
+            <div class="w2t">⚠ Highly Flammable / Harmful</div>
+            <p class="w2p">Contains Denatured Ethanol. Regulated by International and Local Guidelines. Keep away from
+              sources of ignition. For professional agricultural use only.</p>
+          </div>
+        </div>
+
+      </div><!-- /ctc-export-strip -->
+
+      <!-- FOOTER -->
+      <footer id="site-footer">
+        <div class="footer-inner">
+          <div class="exp-footer-logo">Ripenol<sup>™</sup></div>
+          <div class="exp-footer-tagline">Pure Ethylene Conversion</div>
+          <div class="exp-footer-made" style="margin-top: 12px;">© 2026 Al Awalawya Global Trading LLC. Made in Oman.</div>
+          <a class="footer-credit" href="#" target="_blank" rel="noopener noreferrer">built by Pixelistan</a>
+        </div>
+      </footer>
+
+    </section>
+
+  </div><!-- /ui -->
+
+
+  <!-- THREE.JS + GLTFLoader via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Link to external JS logic -->
+  <script src="main.js"></script>
+
+</body>
+
+</html>
